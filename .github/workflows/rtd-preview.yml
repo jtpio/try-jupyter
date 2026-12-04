@@ -1,6 +1,6 @@
 name: RTD Preview
 on:
-  pull_request_target:
+  pull_request:
     types: [opened]
 
 permissions:
@@ -8,6 +8,8 @@ permissions:
 
 jobs:
   binder:
+    # The token is read-only for pull requests from forks.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - name: Comment on the PR with the RTD preview
